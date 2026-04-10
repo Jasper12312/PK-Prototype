@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Umbrella Lending Machine</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/paho-mqtt/1.0.1/mqttws31.js"></script>
+</head>
+<body>
+
+    <div id="app-container">
+        <div id="home-view" class="view active">
+            <h1>Umbrella Lending Machine</h1>
+            <p class="subtitle">Borrow & Return Station</p>
+            <button id="btn-nav-borrow">Borrow Umbrella</button>
+            <button id="btn-nav-return">Return Umbrella</button>
+            <button id="btn-nav-account">View Account / Admin</button>
+            <br>
+            <button id="btn-nav-register" class="btn-outline">Register New ID</button>
+        </div>
+
+        <div id="borrow-view" class="view hidden">
+            <h2>Borrow an Umbrella</h2>
+            
+            <div class="scan-group">
+                <input type="text" id="borrow-user-name" placeholder="Scan ID to load user..." readonly>
+                <button id="btn-scan-borrow" class="btn-scan">Scan</button>
+            </div>
+            
+            <input type="password" id="borrow-password" placeholder="Enter Password">
+            <button id="btn-submit-borrow">Borrow</button>
+            <p id="borrow-status-msg"></p>
+            <button class="btn-home">Back to Home</button>
+        </div>
+
+        <div id="return-view" class="view hidden">
+            <h2>Return an Umbrella</h2>
+            
+            <div class="scan-group">
+                <input type="text" id="return-user-name" placeholder="Scan ID to load user..." readonly>
+                <button id="btn-scan-return" class="btn-scan">Scan</button>
+            </div>
+            
+            <input type="password" id="return-password" placeholder="Enter Password">
+            <button id="btn-submit-return">Return</button>
+            <p id="return-status-msg"></p>
+            <button class="btn-home">Back to Home</button>
+        </div>
+
+        <div id="account-view" class="view hidden">
+            <h2>View Account</h2>
+            
+            <div id="account-login-form">
+                <input type="text" id="account-school-id" placeholder="School ID">
+                <input type="password" id="account-password" placeholder="Password">
+                <button id="btn-login-account">Login</button>
+            </div>
+            
+            <div id="account-details" class="hidden">
+                <h3 id="account-welcome-msg">Welcome!</h3>
+                
+                <div id="standard-user-panel">
+                    <p>Status: <span id="account-timer">05:00</span> remaining</p>
+                </div>
+
+                <div id="admin-panel" class="hidden">
+                    <h4 style="margin-top: 1rem; color: #2c3e50;">Recent Transactions</h4>
+                    <div class="table-container">
+                        <table id="admin-transactions-table">
+                            <thead>
+                                <tr>
+                                    <th>User ID</th>
+                                    <th>Action</th>
+                                    <th>Time</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-table-body">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <button id="btn-logout-account" class="btn-danger">Logout</button>
+            </div>
+            <button class="btn-home">Back to Home</button>
+        </div>
+
+        <div id="register-view" class="view hidden">
+            <h2>Register ID</h2>
+            <input type="text" id="reg-firstname" placeholder="First Name">
+            <input type="text" id="reg-lastname" placeholder="Last Name">
+            <input type="text" id="reg-school-id" placeholder="School ID">
+            <input type="email" id="reg-email" placeholder="Email">
+            <input type="password" id="reg-password" placeholder="Password">
+            <input type="password" id="reg-confirm-password" placeholder="Confirm Password">
+            
+            <div class="scan-group">
+                <input type="text" id="reg-rfid-display" placeholder="Scan RFID Tag..." readonly>
+                <button id="btn-scan-register" class="btn-scan">Scan</button>
+            </div>
+            
+            <button id="btn-submit-register">Register</button>
+            <p id="reg-error-msg"></p>
+            <button class="btn-home">Back to Home</button>
+        </div>
+
+        <div id="status-view" class="view hidden">
+            <h2 id="status-title">Please Wait...</h2>
+            <p id="status-message">Processing your request.</p>
+            <button id="btn-status-home" class="btn-home hidden">Back to Home</button>
+        </div>
+    </div>
+
+    <script src="firebase.js"></script>
+    <script src="mqtt.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
